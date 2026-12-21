@@ -6,6 +6,8 @@ An unofficial exploration game for colleagues and friends. Take the train back f
 
 Choose **New Game** to begin. A saved journal gives you the option to continue. Use **WASD** to walk and click and drag to look around. Press **Escape** for the main menu or **O** for **Meet the people**. Choose **Visit** to go straight to a particular encounter.
 
+Stand near a familiar face and press **P** for a portrait together. Try **Change pose** twice, then **Save portrait** to keep a copy on your device.
+
 A desktop browser with WebGL 2 and hardware acceleration works best. Your journal is saved in this browser. You can export a copy from **Settings & saves**.
 
 ## Audio
