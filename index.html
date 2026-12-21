@@ -5,7 +5,19 @@
 <title>Hogwarts</title>
 <meta name="theme-color" content="#0c1922">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="description" content="Explore a living school above the Black Lake. A first-person adventure in an original interpretation of Hogwarts.">
+<meta name="description" content="Your luggage has flown on ahead. Come find 32 familiar faces in the castle and beyond.">
+<meta property="og:title" content="Hogwarts">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://speakingtrumpetskier-prog.github.io/hogwarts/">
+<meta property="og:description" content="Your luggage has flown on ahead. Come find 32 familiar faces in the castle and beyond.">
+<meta property="og:image" content="https://speakingtrumpetskier-prog.github.io/hogwarts/first-evening.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="840">
+<meta property="og:image:alt" content="Moonrise above the Hogwarts towers, with the lights of the stone bridge leading to the open gates.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://speakingtrumpetskier-prog.github.io/hogwarts/first-evening.jpg">
+<meta name="twitter:image:alt" content="Moonrise above the Hogwarts towers, with the lights of the stone bridge leading to the open gates.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='11' fill='%230b2429'/%3E%3Cpath fill='%23f0cd8b' d='M8 12l25 16L58 6 43 38l5 18-18-12-14 5 6-11z'/%3E%3C/svg%3E">
 <style>/*! alegreya
 Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya)
@@ -93941,7 +93953,12 @@ function travelPanel(hint){
  return ''
 }
 function switchPhoto(){
- if(lens){lens=null;hiddenUI=false;$('hud').hidden=false;$('hud').className='';swap('travel','');refreshTouch();return}
+ if(lens){
+  lens=null;hiddenUI=false;$('hud').hidden=false;$('hud').className='';swap('travel','');refreshTouch();
+  // The portrait has its own viewpoint, with no interaction target. Restore
+  // the player's view and prompt together even if E follows P in this frame.
+  drawWorld(0);return
+ }
  if(boat||lift||show||animatedScene||race||onCover||zoom){notifyUser('Finish the current activity first.','camera');return}
  if(modal)closePanel();
  let c=getCamera(),guests=WinterPortrait.near();lens={...c,p:c.p.slice(),eyes:null,subject:settings.follow?1:0,guests,pair:guests[0],pose:0,since:time};hiddenUI=false;$('hud').hidden=false;releaseLock();releaseKeys();refreshTouch();swap('travel','');
