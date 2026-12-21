@@ -1,0 +1,4 @@
+*.html -text
+*.mp3 binary
+*.webp binary
+*.md text eol=lf
